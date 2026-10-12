@@ -1,0 +1,1 @@
+# Tests\n\nUse this directory for tests that validate interactions across components. Component-specific tests may also live beside their code.\n

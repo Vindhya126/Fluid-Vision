@@ -1,0 +1,1 @@
+# Integration tests\n\nAdd frontend/backend/hardware integration checks here.\n

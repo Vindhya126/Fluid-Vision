@@ -1,0 +1,1 @@
+# Project documentation\n\nKeep the shared API contract, architecture decisions, and setup instructions here.\n

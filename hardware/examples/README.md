@@ -1,0 +1,1 @@
+# Hardware payload examples\n\nAdd agreed API payload examples here. Do not treat proposed schemas as frozen until all affected team members agree.\n

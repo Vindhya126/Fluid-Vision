@@ -1,0 +1,1 @@
+# API tests\n\nAdd endpoint and schema contract tests here.\n

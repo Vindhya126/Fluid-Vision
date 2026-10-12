@@ -1,0 +1,1 @@
+# Backend application\n\nSuggested responsibilities: `api/` routes, `schemas/` request/response schemas, `services/` business logic, `models/` ORM/domain models, `database/` database setup, `core/` settings and shared configuration.\n

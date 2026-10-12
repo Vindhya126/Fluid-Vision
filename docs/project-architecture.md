@@ -1,0 +1,1 @@
+# Project Architecture\n\nDocument component responsibilities and data flow here.\n

@@ -1,0 +1,1 @@
+# Model artifacts\n\nOnly commit model artifacts if the team agrees they belong in Git. Large artifacts are usually better handled with Git LFS or a model registry. Never commit sensitive data.\n
