@@ -25,16 +25,19 @@
 
 **Purpose:** Send water sample measurements to the backend for classification using the trained ML model.
 
-**Config A Request Example:**
+**Config B Request Example:**
 
 ```json
 {
-  "config": "A",
+  "config": "B",
   "pH": 7.2,
+  "residual_chlorine": 0.5,
   "TDS": 450,
+  "dissolved_oxygen": 8.2,
+  "turbidity": 2.1,
   "EC": 900,
-  "Temperature": 25.0,
-  "Turbidity": 2.1
+  "hardness": 200,
+  "chloride": 50
 }
 ```
 
@@ -48,9 +51,13 @@
     "Moderately Safe": 0.14,
     "Unsafe": 0.04
   },
-  "top_features": [],
-  "config": "A",
-  "model_version": "A_model_version"
+  "top_features": [
+    {"feature": "pH", "shap_value": 0.15},
+    {"feature": "TDS", "shap_value": -0.08},
+    {"feature": "EC", "shap_value": 0.05}
+  ],
+  "config": "B",
+  "model_version": "config-b-8features-1.0.0"
 }
 ```
 
@@ -62,9 +69,9 @@
 **Rules:**
 - The values above are examples, not a real prediction.
 - The backend must return results from the actual trained model.
-- If explainability is not implemented, `top_features` must be an empty array.
-- Initially, only Config A is supported.
-- Config B and Config C remain planned until their compatible models are available.
+- `top_features` contains the top 3 features by absolute SHAP value with their SHAP values.
+- Initially, only Config B is supported.
+- Config A and Config C remain planned until their compatible models are available.
 
 
 ## 3. Save a Water Reading
@@ -75,38 +82,40 @@
 
 **Purpose:** Store a manual reading or a real sensor reading for future history and comparison features.
 
-**Proposed Request Example:**
+**Request Example:**
 
 ```json
 {
   "source": "sensor",
   "device_id": "esp32-01",
   "timestamp": "2026-10-12T09:00:00+05:30",
-  "config": "A",
+  "config": "B",
   "values": {
     "pH": 7.2,
+    "residual_chlorine": 0.5,
     "TDS": 450,
+    "dissolved_oxygen": 8.2,
+    "turbidity": 2.1,
     "EC": 900,
-    "Temperature": 25.0,
-    "Turbidity": 2.1
+    "hardness": 200,
+    "chloride": 50
   }
 }
 ```
 
-**Proposed Success Response:**
+**Success Response:**
 
 ```json
 {
-  "reading_id": "server-generated-id",
+  "reading_id": "server-generated-uuid",
   "status": "stored"
 }
 ```
 
 **Rules:**
-- The schema is proposed and must be confirmed by the backend and hardware members.
 - Use `source: "manual"` for manually entered readings.
 - Use `source: "sensor"` only for actual hardware readings.
-- The backend should generate a unique reading ID.
+- The backend should generate a unique reading ID (UUID).
 - Saving a reading does not automatically trigger a prediction unless the team explicitly agrees to that behavior.
 
 
@@ -116,22 +125,48 @@
 
 **Endpoint:** `/api/v1/readings`
 
+**Query Parameters:**
+- `limit` (optional, default: 50, max: 1000)
+- `offset` (optional, default: 0)
+- `source` (optional, filter by "manual" or "sensor")
+- `device_id` (optional, filter by device)
+- `config` (optional, filter by config)
+
 **Purpose:** Retrieve previously saved readings for the dashboard, history page, and future comparison features.
 
-**Recommended record fields:**
-- `reading_id`
-- `source`
-- `device_id`
-- `timestamp`
-- `config`
-- `values`
+**Response Schema:**
 
-**Response schema:** To be confirmed by the backend member before the frontend depends on it.
+```json
+{
+  "readings": [
+    {
+      "reading_id": "uuid",
+      "source": "sensor",
+      "device_id": "esp32-01",
+      "timestamp": "2026-10-12T09:00:00+05:30",
+      "config": "B",
+      "values": {
+        "pH": 7.2,
+        "residual_chlorine": 0.5,
+        "TDS": 450,
+        "dissolved_oxygen": 8.2,
+        "turbidity": 2.1,
+        "EC": 900,
+        "hardness": 200,
+        "chloride": 50
+      }
+    }
+  ],
+  "total": 1,
+  "limit": 50,
+  "offset": 0
+}
+```
 
 
 ## 5. Error Handling
 
-**Proposed Error Response:**
+**Error Response:**
 
 ```json
 {
@@ -139,7 +174,7 @@
 }
 ```
 
-**Planned HTTP status codes:**
+**HTTP Status Codes:**
 - `200` — Request succeeded.
 - `400` — Bad request.
 - `422` — Validation error.

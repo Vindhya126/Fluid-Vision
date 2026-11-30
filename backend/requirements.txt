@@ -1,7 +1,16 @@
-
 fastapi
 uvicorn[standard]
 pydantic
+pydantic-settings
 pandas
 joblib
 scikit-learn
+asyncpg
+aiosqlite
+sqlalchemy[asyncio]
+shap
+python-multipart
+python-jose[cryptography]
+passlib[bcrypt]
+alembic
+email-validator

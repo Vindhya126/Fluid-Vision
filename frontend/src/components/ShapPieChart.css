@@ -1,0 +1,612 @@
+/* =========================================
+   Section One — SHAP Contribution Analysis Card
+   Donut chart only, centered, with percentage labels
+   ========================================= */
+
+.shap-pie-chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  border: 1px solid rgba(238, 252, 255, 0.12);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(5, 32, 43, 0.55),
+    rgba(8, 48, 59, 0.45) 55%,
+    rgba(3, 25, 35, 0.65)
+  );
+  overflow: hidden;
+}
+
+.shap-chart-header {
+  padding: 20px 24px 0;
+}
+
+.shap-chart-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shap-chart-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.shap-chart-subtitle {
+  margin: 0;
+  color: rgba(244, 252, 253, 0.72);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.shap-chart-predicted {
+  color: #ffe0a0;
+}
+
+/* Chart panel — rounded card */
+.shap-chart-panel {
+  position: relative;
+  padding: 20px 24px 24px;
+}
+
+/* Donut chart — centered */
+.shap-pie-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shap-pie-chart-wrap {
+  width: 100%;
+  max-width: 400px;
+  height: 360px;
+  position: relative;
+}
+
+.shap-center-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.shap-center-value {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.shap-center-percentage {
+  color: #ffe0a0;
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.shap-center-caption {
+  color: rgba(244, 252, 253, 0.6);
+  font-size: 10px;
+  margin-top: 2px;
+  letter-spacing: 0.8px;
+}
+
+/* Tooltip */
+.shap-tooltip {
+  min-width: 210px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(10, 43, 54, 0.92);
+  border: 1px solid rgba(203, 244, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 12, 19, 0.35);
+  color: #effbff;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.shap-tooltip-name {
+  display: block;
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #ffe0a0;
+  letter-spacing: 0.2px;
+}
+
+.shap-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.shap-tooltip-label {
+  color: rgba(207, 239, 248, 0.65);
+}
+
+.shap-tooltip-shap {
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-weight: 700;
+}
+
+.shap-tooltip-shap.positive {
+  color: #4FBF8E;
+}
+
+.shap-tooltip-shap.negative {
+  color: #FF6A83;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .shap-chart-panel {
+    padding: 16px;
+  }
+
+  .shap-pie-chart-wrap {
+    max-width: 300px;
+    height: 300px;
+  }
+
+  .shap-center-value {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shap-pie-chart-panel {
+    transition: none;
+  }
+}
+
+/* =========================================
+   FLUID VISION — SHAP CHART ENHANCEMENTS
+   ========================================= */
+
+.shap-pie-chart-section {
+  border: 1px solid rgba(94, 220, 220, 0.22);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(32, 126, 139, 0.13),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(8, 42, 54, 0.96),
+      rgba(4, 29, 40, 0.98)
+    );
+  box-shadow:
+    0 16px 40px rgba(0, 10, 18, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.shap-pie-chart-section:hover {
+  border-color: rgba(94, 220, 220, 0.38);
+  box-shadow: 0 18px 44px rgba(0, 10, 18, 0.3);
+}
+
+.shap-chart-header {
+  padding: 26px 30px 0;
+}
+
+.shap-chart-title {
+  font-size: clamp(19px, 2vw, 22px);
+  letter-spacing: -0.5px;
+  line-height: 1.35;
+}
+
+.shap-chart-subtitle {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #a9c9d2;
+}
+
+.shap-chart-predicted {
+  color: #ffd58a;
+  font-weight: 800;
+}
+
+.shap-chart-panel {
+  padding: 12px 24px 28px;
+}
+
+.shap-pie-visual {
+  width: 100%;
+  min-width: 0;
+  min-height: 390px;
+  align-items: center;
+  justify-content: center;
+}
+
+.shap-pie-chart-wrap {
+  width: 100%;
+  max-width: 430px;
+  height: 380px;
+  margin-inline: auto;
+}
+
+.shap-center-label {
+  width: 145px;
+  max-width: 42%;
+}
+
+.shap-center-value {
+  font-size: clamp(21px, 2.5vw, 27px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.shap-center-percentage {
+  margin-top: 8px;
+  font-size: 19px;
+}
+
+.shap-center-caption {
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.shap-tooltip {
+  min-width: 225px;
+  padding: 15px 16px;
+  border: 1px solid rgba(102, 222, 225, 0.35);
+  border-radius: 13px;
+  background: rgba(4, 29, 40, 0.97);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+}
+
+.shap-tooltip-name {
+  color: #8ce9e3;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.shap-tooltip-row {
+  padding-top: 3px;
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .shap-chart-header {
+    padding: 20px 17px 0;
+  }
+
+  .shap-chart-panel {
+    padding: 10px 8px 17px;
+  }
+
+  .shap-pie-visual {
+    min-height: 305px;
+  }
+
+  .shap-pie-chart-wrap {
+    max-width: 310px;
+    height: 300px;
+  }
+
+  .shap-center-label {
+    width: 120px;
+  }
+
+  .shap-center-value {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shap-pie-chart-section {
+    transition: none;
+  }
+}
+
+/* Bigger donut + clearer center content */
+.shap-pie-visual {
+  min-height: 470px;
+}
+
+.shap-pie-chart-wrap {
+  max-width: 520px;
+  height: 460px;
+}
+
+.shap-center-label {
+  width: 205px;
+  max-width: 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.shap-center-value {
+  font-size: clamp(19px, 2.2vw, 25px);
+  line-height: 1.2;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: normal;
+}
+
+.shap-center-percentage {
+  font-size: clamp(27px, 3vw, 34px);
+  line-height: 1;
+  font-weight: 900;
+  color: #ffd58a;
+  margin-top: 2px;
+}
+
+.shap-center-caption {
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .shap-pie-visual {
+    min-height: 350px;
+  }
+
+  .shap-pie-chart-wrap {
+    max-width: 340px;
+    height: 340px;
+  }
+
+  .shap-center-label {
+    width: 145px;
+    max-width: 46%;
+    gap: 5px;
+  }
+
+  .shap-center-value {
+    font-size: 17px;
+  }
+
+  .shap-center-percentage {
+    font-size: 25px;
+  }
+
+  .shap-center-caption {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   FLUID VISION — DONUT CHART LABEL LAYOUT
+   ========================================= */
+
+.shap-pie-chart-section {
+  overflow: visible;
+}
+
+.shap-chart-panel {
+  overflow: visible;
+  padding: 20px 12px 30px;
+}
+
+.shap-pie-visual {
+  width: 100%;
+  min-width: 0;
+  min-height: 580px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shap-pie-chart-wrap {
+  width: 100%;
+  max-width: 850px;
+  height: 560px;
+  margin-inline: auto;
+  overflow: visible;
+  position: relative;
+}
+
+/* Center prediction label */
+.shap-center-label {
+  width: 190px;
+  max-width: 32%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.shap-center-value {
+  font-size: clamp(20px, 2.2vw, 27px);
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.shap-center-percentage {
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffd58a;
+  line-height: 1;
+}
+
+.shap-center-caption {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .shap-pie-visual {
+    min-height: 440px;
+  }
+
+  .shap-pie-chart-wrap {
+    height: 430px;
+    max-width: 100%;
+  }
+
+  .shap-center-label {
+    width: 125px;
+    max-width: 35%;
+  }
+
+  .shap-center-value {
+    font-size: 16px;
+  }
+
+  .shap-center-percentage {
+    font-size: 24px;
+  }
+
+  .shap-center-caption {
+    font-size: 7px;
+  }
+}
+
+/* Directional tooltip positioning */
+
+.shap-pie-chart-wrap {
+  position: relative;
+  overflow: visible;
+}
+
+.shap-tooltip {
+  position: relative;
+  width: 270px;
+  max-width: 270px;
+  box-sizing: border-box;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* Segment on right: card moves outward right */
+.shap-tooltip-right {
+  animation: tooltipFromRight 0.22s ease-out both;
+  transform: translate(22px, -50%);
+}
+
+/* Segment on left: card moves outward left */
+.shap-tooltip-left {
+  animation: tooltipFromLeft 0.22s ease-out both;
+  transform: translate(calc(-100% - 22px), -50%);
+}
+
+/* Segment on top: card moves outward upward */
+.shap-tooltip-top {
+  animation: tooltipFromTop 0.22s ease-out both;
+  transform: translate(-50%, calc(-100% - 22px));
+}
+
+/* Segment on bottom: card moves outward downward */
+.shap-tooltip-bottom {
+  animation: tooltipFromBottom 0.22s ease-out both;
+  transform: translate(-50%, 22px);
+}
+
+@media (max-width: 640px) {
+  .shap-tooltip {
+    width: 220px;
+    max-width: 220px;
+  }
+}
+
+@keyframes tooltipFromRight {
+  from {
+    opacity: 0;
+    transform: translate(42px, -50%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(22px, -50%);
+  }
+}
+
+@keyframes tooltipFromLeft {
+  from {
+    opacity: 0;
+    transform: translate(calc(-100% - 42px), -50%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(calc(-100% - 22px), -50%);
+  }
+}
+
+@keyframes tooltipFromTop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 42px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% - 22px));
+  }
+}
+
+@keyframes tooltipFromBottom {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 42px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 22px);
+  }
+}
+
+/* =========================================
+   FLUIDVISION — SHAP DARK GLASS THEME
+   ========================================= */
+
+.sample-page .shap-pie-chart-section,
+.sample-page .shap-feature-table-section,
+.sample-page .shap-explanation-section {
+
+  background: linear-gradient(
+    145deg,
+    rgba(17, 57, 69, 0.48),
+    rgba(8, 43, 56, 0.55) 55%,
+    rgba(4, 31, 43, 0.62)
+  );
+
+  border: 1px solid rgba(205, 239, 244, 0.30);
+
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+
+  box-shadow:
+    0 14px 35px rgba(0, 15, 25, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.sample-page .shap-pie-chart-section:hover,
+.sample-page .shap-feature-table-section:hover,
+.sample-page .shap-explanation-section:hover {
+  border-color: rgba(255, 229, 178, 0.48);
+
+  box-shadow:
+    0 17px 40px rgba(0, 15, 25, 0.23),
+    inset 0 1px 1px rgba(255, 255, 255, 0.19);
+}
+

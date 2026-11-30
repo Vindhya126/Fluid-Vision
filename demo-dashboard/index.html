@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluid Vision | Water Quality AI</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">FV</div>
+      <div>
+        <h1>Fluid Vision</h1>
+        <p>AI-Powered Water Quality Monitoring</p>
+      </div>
+      <span class="config">CONFIG B · 8 FEATURES</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">MACHINE LEARNING DEMO</p>
+        <h2>Water Quality Analysis</h2>
+        <p>
+          Enter the sample parameters to predict its water quality using our
+          trained machine learning model.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h3>Sample Parameters</h3>
+            <p>Enter all eight required values.</p>
+          </div>
+          <span class="count">8 INPUTS</span>
+        </div>
+
+        <form id="prediction-form">
+          <div class="fields">
+            <label
+              >pH
+              <input
+                name="pH"
+                type="number"
+                min="0.000001"
+                max="14"
+                step="any"
+                required
+                placeholder="e.g. 7.2"
+              />
+            </label>
+            <label
+              >Residual Chlorine
+              <input
+                name="residual_chlorine"
+                type="number"
+                min="0"
+                step="any"
+                required
+                placeholder="Enter value"
+              />
+            </label>
+            <label
+              >Total Dissolved Solids (TDS)
+              <input
+                name="TDS"
+                type="number"
+                min="0"
+                step="any"
+                required
+                placeholder="Enter value"
+              />
+            </label>
+            <label
+              >Dissolved Oxygen
+              <input
+                name="dissolved_oxygen"
+                type="number"
+                min="0"
+                step="any"
+                required
+                placeholder="Enter value"
+              />
+            </label>
+            <label
+              >Turbidity
+              <input
+                name="turbidity"
+                type="number"
+                min="0"
+                step="any"
+                required
+                placeholder="Enter value"
+              />
+            </label>
+            <label
+              >Electrical Conductivity (EC)
+              <input
+                name="EC"
+                type="number"
+                min="0"
+                step="any"
+                required
+                placeholder="Enter value"
+              />
+            </label>
+            <label
+              >Hardness
+              <input
+                name="hardness"
+                type="number"
+                min="0"
+                step="any"
+                required
+                placeholder="Enter value"
+              />
+            </label>
+            <label
+              >Chloride
+              <input
+                name="chloride"
+                type="number"
+                min="0"
+                step="any"
+                required
+                placeholder="Enter value"
+              />
+            </label>
+          </div>
+
+          <button id="predict-button" type="submit">
+            Predict Water Quality <span>→</span>
+          </button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="result" class="panel result" hidden>
+        <p class="eyebrow">ANALYSIS COMPLETE</p>
+        <h3>Prediction Result</h3>
+        <div id="quality" class="quality"></div>
+        <p id="model-info" class="muted"></p>
+        <h4>Class Probabilities</h4>
+        <div id="probabilities"></div>
+        <p id="disclaimer" class="disclaimer"></p>
+      </section>
+
+      <p class="note">
+        Demo only · ML predictions do not replace laboratory water testing.
+      </p>
+    </main>
+
+    <footer>FLUID VISION <span>·</span> AI WATER QUALITY PROJECT</footer>
+  </body>
+</html>

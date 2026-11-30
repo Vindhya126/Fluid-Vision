@@ -1,0 +1,133 @@
+/* FluidBackground.css */
+
+.fluid-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 25%,
+      rgba(237, 229, 214, 0.65),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 30%,
+      rgba(224, 226, 220, 0.65),
+      transparent 42%
+    ),
+    linear-gradient(
+      120deg,
+      #f8f5ef 0%,
+      #fdfbf7 48%,
+      #f1f0e9 100%
+    );
+}
+
+.fluid-glow {
+  position: absolute;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+}
+
+.fluid-glow--left {
+  left: -18rem;
+  bottom: -20rem;
+  background: #d9d8c9;
+}
+
+.fluid-glow--right {
+  right: -18rem;
+  top: 10%;
+  background: #e8d8c6;
+}
+
+.fluid-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.95;
+}
+
+.fluid-drop {
+  transform-origin: 1045px 385px;
+  animation: droplet-float 6s ease-in-out infinite;
+}
+
+.fluid-bubble {
+  animation: bubble-float 7s ease-in-out infinite;
+}
+
+.bubble-two {
+  animation-delay: -2s;
+}
+
+.bubble-three {
+  animation-delay: -4s;
+}
+
+.bubble-four {
+  animation-delay: -1s;
+}
+
+.fluid-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image: radial-gradient(
+    rgba(100, 95, 80, 0.3) 0.5px,
+    transparent 0.7px
+  );
+  background-size: 5px 5px;
+}
+
+@keyframes droplet-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes bubble-float {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 0.65;
+  }
+
+  50% {
+    translate: 3px -12px;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .fluid-waves {
+    width: 150%;
+    left: -25%;
+    opacity: 0.65;
+  }
+
+  .fluid-glow {
+    width: 22rem;
+    height: 22rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-drop,
+  .fluid-bubble {
+    animation: none;
+  }
+}

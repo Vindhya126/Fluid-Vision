@@ -1,0 +1,107 @@
+@import "../Login/LoginPage.css";
+
+
+/* ===================================
+   REGISTER PAGE — FROSTED GLASS
+   =================================== */
+
+/* Register card entrance animation */
+@keyframes register-float-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card.register-card-entrance {
+  animation: register-float-up 750ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Center the title and subtitle */
+.auth-heading {
+  text-align: center;
+}
+
+.auth-subtitle {
+  text-align: center;
+}
+
+/* Center Back to home at the bottom */
+.auth-back {
+  display: block;
+  width: fit-content;
+  margin: 32px auto 0;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .auth-card.register-card-entrance {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ===================================
+   GOLDEN LINKS — FLOAT + GLOW
+   =================================== */
+
+.auth-switch a,
+.auth-back {
+  display: inline-block;
+  color: #f5d39a;
+  text-decoration: none;
+  transition:
+    transform 250ms ease,
+    color 250ms ease,
+    text-shadow 250ms ease,
+    filter 250ms ease;
+}
+
+/* Hover: subtle lift and golden glow */
+.auth-switch a:hover,
+.auth-back:hover {
+  color: #ffe7b8;
+  transform: translateY(-3px);
+  text-shadow:
+    0 0 5px rgba(255, 211, 140, 0.65),
+    0 0 12px rgba(255, 190, 90, 0.45),
+    0 0 22px rgba(255, 190, 90, 0.25);
+  filter: brightness(1.12);
+}
+
+/* Click feedback */
+.auth-switch a:active,
+.auth-back:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Keyboard accessibility */
+.auth-switch a:focus-visible,
+.auth-back:focus-visible {
+  outline: 2px solid #f5d39a;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .auth-switch a,
+  .auth-back {
+    transition: none;
+  }
+
+  .auth-switch a:hover,
+  .auth-back:hover {
+    transform: none;
+  }
+}

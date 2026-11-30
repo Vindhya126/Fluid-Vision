@@ -1,0 +1,340 @@
+/* =========================================
+   FLUID VISION — FEATURE CONTRIBUTION TABLE
+   Premium dashboard card
+   ========================================= */
+
+.shap-feature-table-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+
+  border: 1px solid rgba(94, 220, 220, 0.23);
+  border-radius: 20px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(8, 42, 54, 0.97),
+    rgba(4, 28, 39, 0.98)
+  );
+
+  box-shadow:
+    0 16px 40px rgba(0, 10, 18, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.shap-feature-table-section:hover {
+  border-color: rgba(94, 220, 220, 0.38);
+  box-shadow: 0 18px 44px rgba(0, 10, 18, 0.3);
+}
+
+/* Header */
+
+.shap-table-header {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  padding: 25px 28px 19px;
+
+  border-bottom: 1px solid rgba(202, 239, 247, 0.09);
+}
+
+.shap-table-title {
+  margin: 0;
+  color: #f2fcff;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  line-height: 1.4;
+}
+
+.shap-table-subtitle {
+  margin: 0;
+  color: #a9c9d2;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.shap-table-predicted {
+  color: #ffd58a;
+  font-weight: 750;
+}
+
+/* Table */
+
+.shap-feature-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+.shap-feature-table thead {
+  background: rgba(91, 186, 196, 0.09);
+}
+
+.shap-feature-table th {
+  padding: 17px 18px;
+
+  color: #91b9c4;
+  background: rgba(91, 186, 196, 0.08);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+
+  border-bottom: 1px solid rgba(106, 207, 213, 0.19);
+}
+
+.shap-feature-table td {
+  padding: 16px 18px;
+
+  color: #d3e9ef;
+  font-size: 12px;
+
+  border-bottom: 1px solid rgba(202, 239, 247, 0.075);
+
+  transition: background 180ms ease;
+}
+
+.shap-feature-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.shap-feature-table tbody tr {
+  transition: background 180ms ease;
+}
+
+.shap-feature-table tbody tr:hover {
+  background: rgba(75, 194, 197, 0.075);
+}
+
+/* Rank */
+
+.shap-feature-table .shap-td-rank {
+  width: 55px;
+  text-align: center;
+  padding-left: 20px !important;
+}
+
+.shap-feature-table .shap-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 27px;
+  height: 27px;
+
+  border: 1px solid rgba(151, 205, 216, 0.15);
+  border-radius: 8px;
+
+  background: rgba(116, 178, 190, 0.12);
+  color: #c6e5ec;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Color indicator */
+
+.shap-feature-table .shap-td-color {
+  width: 65px;
+  text-align: center;
+}
+
+.shap-feature-table .shap-color-indicator {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.045),
+    0 0 12px rgba(255, 255, 255, 0.12);
+
+  vertical-align: middle;
+}
+
+/* Feature name */
+
+.shap-feature-table .shap-td-feature {
+  color: #f2fcff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Input */
+
+.shap-feature-table .shap-td-input {
+  color: #b7dcd1;
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Contribution */
+
+.shap-feature-table .shap-td-contribution {
+  color: #ffd58a;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* SHAP */
+
+.shap-feature-table .shap-td-shap {
+  text-align: right;
+  padding-right: 22px !important;
+}
+
+.shap-feature-table .shap-shap-value {
+  font-family: "SF Mono", "Fira Code", monospace;
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.shap-feature-table .shap-shap-value.positive {
+  color: #4FBF8E;
+}
+
+.shap-feature-table .shap-shap-value.negative {
+  color: #ff6a83;
+}
+
+/* Note */
+
+.shap-table-note {
+  margin: 12px 20px 18px;
+  padding: 13px 15px;
+
+  border: 1px solid rgba(95, 197, 204, 0.16);
+  border-radius: 11px;
+
+  background: rgba(30, 123, 139, 0.10);
+
+  color: #b5d4dc;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* Horizontal scrolling wrapper is handled by the component
+   if present; keep the table from being compressed. */
+
+@media (max-width: 760px) {
+  .shap-table-header {
+    padding: 20px 18px 16px;
+  }
+
+  .shap-feature-table {
+    min-width: 690px;
+  }
+
+  .shap-feature-table th,
+  .shap-feature-table td {
+    padding: 13px 13px;
+  }
+
+  .shap-table-note {
+    margin: 10px 13px 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shap-table-title {
+    font-size: 16px;
+  }
+
+  .shap-table-subtitle {
+    font-size: 11px;
+  }
+}
+
+.shap-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #38bdf8 rgba(255, 255, 255, 0.05);
+}
+
+.shap-table-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+
+.shap-table-scroll::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 10px;
+}
+
+/* Align all table values consistently to the left */
+.shap-feature-table th,
+.shap-feature-table td {
+  text-align: left !important;
+}
+
+/* Keep rank numbers centered inside their square boxes */
+.shap-feature-table .shap-td-rank {
+  text-align: center !important;
+}
+
+/* Keep color circles centered */
+.shap-feature-table .shap-td-color {
+  text-align: center !important;
+}
+
+/* Remove old right-side spacing */
+.shap-feature-table .shap-td-shap {
+  padding-right: 18px !important;
+}
+
+/* =========================================
+   FLUIDVISION — SHAP DARK GLASS THEME
+   ========================================= */
+
+.sample-page .shap-pie-chart-section,
+.sample-page .shap-feature-table-section,
+.sample-page .shap-explanation-section {
+
+  background: linear-gradient(
+    145deg,
+    rgba(17, 57, 69, 0.48),
+    rgba(8, 43, 56, 0.55) 55%,
+    rgba(4, 31, 43, 0.62)
+  );
+
+  border: 1px solid rgba(205, 239, 244, 0.30);
+
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+
+  box-shadow:
+    0 14px 35px rgba(0, 15, 25, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.sample-page .shap-pie-chart-section:hover,
+.sample-page .shap-feature-table-section:hover,
+.sample-page .shap-explanation-section:hover {
+  border-color: rgba(255, 229, 178, 0.48);
+
+  box-shadow:
+    0 17px 40px rgba(0, 15, 25, 0.23),
+    inset 0 1px 1px rgba(255, 255, 255, 0.19);
+}
